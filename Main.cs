@@ -10,7 +10,6 @@ public partial class Main : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		NewGame();
 	}
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
@@ -20,6 +19,7 @@ public partial class Main : Node
 	{
 		GetNode<Timer>("MobTimer").Stop();
 		GetNode<Timer>("ScoreTimer").Stop();
+		GetNode<Hud>("Hud").ShowGameOver();
 	}
 	public void NewGame()
 	{
@@ -30,11 +30,16 @@ public partial class Main : Node
 		player.Start(startPosition.Position);
 
 		GetNode<Timer>("StartTimer").Start();
+
+		var hud = GetNode<Hud>("Hud");
+		hud.UpdateScore(_score);
+		hud.ShowMessage("Get Ready!");
 	}
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnScoreTimerTimeout()
 	{
 		_score++;
+		GetNode<Hud>("Hud").UpdateScore(_score);
 	}
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnStartTimerTimeout()
